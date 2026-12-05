@@ -2,7 +2,7 @@ Submission Header: Problem 2 - Illiquid Asset Valuation & Uncertainty Calibratio
 Candidate Name: Abhyanand Sharma
 Institution & Roll Identifier: VIT Bhopal University | <YOUR_VIT_ROLL_NUMBER>
 GitHub Repository Link: https://github.com/AbhyanandSharma2005/yubi-challenge-02
-Target Commit Hash: <TARGET_COMMIT_SHA>
+Target Commit Hash: 9a96648272d71bdb2a2f7dc45316b3e049ec2300
 
 ## 1. Problem Definition
 Over 90% of corporate bonds and NBFC debentures in Indian secondary fixed-income markets lack daily traded quotes. Returning an uncalibrated point price for illiquid ISINs exposes Online Bond Platform Providers (OBPPs) and wealth desks to adverse selection on wide spreads and quote rejections on tight spreads. The engineering objective is to price non-actively traded fixed-income instruments using deterministic cash-flow conventions alongside mathematically calibrated confidence intervals that expand dynamically under liquidity stress while preserving financial arbitrage and monotonicity invariants.
