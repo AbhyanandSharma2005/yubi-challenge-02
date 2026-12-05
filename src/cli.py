@@ -27,6 +27,11 @@ def evaluate_regime(
     seed: int,
     regime: str,
 ) -> tuple[dict, pd.DataFrame]:
+    base_q_hat = calibrator.q_hat
+    if regime != "normal":
+        recent_market_df, _ = generate_bond_panel(n_samples=250, seed=seed - 50, regime=regime)
+        calibrator.calibrate(recent_market_df)
+
     test_df, curve = generate_bond_panel(n_samples=n_test, seed=seed, regime=regime)
 
     latencies_us: list[float] = []
@@ -42,8 +47,9 @@ def evaluate_regime(
         scored_chunks.append(scored)
 
     pred_df = apply_wealth_policy(pd.concat(scored_chunks, ignore_index=True), policy)
-    min_cov = 0.85 if regime != "normal" else policy["conformal"]["min_empirical_coverage"]
+    min_cov = policy["conformal"]["min_empirical_coverage"]
     inv_status = verify_batch_invariants(pred_df, calibrator, min_coverage=min_cov)
+    calibrator.q_hat = base_q_hat
 
     y_true = pred_df["true_ytm_pct"].to_numpy()
     y_pred = pred_df["pred_ytm_pct"].to_numpy()
