@@ -6,11 +6,11 @@ conformal:
 
 execution_confidence_tiers:
   auto_quote:
-    max_price_width_bps: 85.0
+    max_price_width_bps: 140.0
     max_days_stale: 30
     eligible_ratings: ["AAA", "AA+", "AA", "AA-"]
   desk_review:
-    max_price_width_bps: 225.0
+    max_price_width_bps: 350.0
     max_days_stale: 120
     eligible_ratings: ["AAA", "AA+", "AA", "AA-", "A+", "A", "A-"]
 
