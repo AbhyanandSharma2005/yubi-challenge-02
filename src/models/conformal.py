@@ -48,9 +48,15 @@ class NormalizedConformalCalibrator:
         staleness = df["days_since_last_trade"].to_numpy(dtype=float)
         staleness_floor_pct = 0.04 + 0.0018 * staleness
 
-        half_margin = np.maximum(self.q_hat * scale, staleness_floor_pct * 0.5)
-        spread_low = np.maximum(self.min_spread_pct, q_mid - half_margin)
-        spread_high = np.maximum(spread_low + staleness_floor_pct, q_mid + half_margin)
+        margin = self.q_hat * scale
+        raw_low = q_low - margin
+        raw_high = q_high + margin
+
+        center = 0.5 * (raw_low + raw_high)
+        half_width = np.maximum(0.5 * (raw_high - raw_low), 0.5 * staleness_floor_pct)
+
+        spread_low = np.maximum(self.min_spread_pct, center - half_width)
+        spread_high = np.maximum(spread_low + staleness_floor_pct, center + half_width)
         spread_mid = np.clip(q_mid, spread_low, spread_high)
 
         if "rf_yield_pct" in df.columns and curve is None:
