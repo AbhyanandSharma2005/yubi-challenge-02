@@ -4,7 +4,6 @@ import argparse
 import json
 from pathlib import Path
 import time
-from matplotlib.pyplot import step
 import numpy as np
 import pandas as pd
 from src.data.market_simulator import generate_bond_panel, load_external_csv
