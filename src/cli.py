@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import time
+from matplotlib.pyplot import step
 import numpy as np
 import pandas as pd
 from src.data.market_simulator import generate_bond_panel, load_external_csv
@@ -30,7 +31,8 @@ def evaluate_regime(
     test_df, curve = generate_bond_panel(n_samples=n_test, seed=seed, regime=regime)
 
     latencies_us: list[float] = []
-    chunks = np.array_split(test_df, 20)
+    step = max(1, len(test_df) // 20)
+    chunks = [test_df.iloc[i : i + step] for i in range(0, len(test_df), step)]
     scored_chunks: list[pd.DataFrame] = []
 
     for chunk in chunks:
