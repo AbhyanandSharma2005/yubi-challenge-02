@@ -10,8 +10,8 @@ from src.models.spread_estimator import MonotonicQuantileSpreadModel
 
 @pytest.fixture(scope="module")
 def fitted_calibrator() -> NormalizedConformalCalibrator:
-    train_df, _ = generate_bond_panel(n_samples=2500, seed=11, regime="normal")
-    cal_df, _ = generate_bond_panel(n_samples=1000, seed=22, regime="normal")
+    train_df, _ = generate_bond_panel(n_samples=4000, seed=11, regime="normal")
+    cal_df, _ = generate_bond_panel(n_samples=1500, seed=22, regime="normal")
     model = MonotonicQuantileSpreadModel(alpha=0.10, random_state=11).fit(train_df)
     calibrator = NormalizedConformalCalibrator(base_model=model, alpha=0.10)
     calibrator.calibrate(cal_df)
