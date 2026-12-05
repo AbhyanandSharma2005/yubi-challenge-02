@@ -1,0 +1,29 @@
+policy_version: "2026.1-SEBI-OBPP"
+conformal:
+  nominal_coverage: 0.90
+  min_empirical_coverage: 0.885
+  min_interval_spread_bps: 4.0
+
+execution_confidence_tiers:
+  auto_quote:
+    max_price_width_bps: 85.0
+    max_days_stale: 30
+    eligible_ratings: ["AAA", "AA+", "AA", "AA-"]
+  desk_review:
+    max_price_width_bps: 225.0
+    max_days_stale: 120
+    eligible_ratings: ["AAA", "AA+", "AA", "AA-", "A+", "A", "A-"]
+
+sebi_obpp_suitability:
+  CONSERVATIVE:
+    min_rating_ordinal: 2
+    max_tenor_years: 5.0
+    require_auto_quote: true
+  MODERATE:
+    min_rating_ordinal: 5
+    max_tenor_years: 10.0
+    require_auto_quote: false
+  YIELD_SEEKING:
+    min_rating_ordinal: 9
+    max_tenor_years: 15.0
+    require_auto_quote: false
