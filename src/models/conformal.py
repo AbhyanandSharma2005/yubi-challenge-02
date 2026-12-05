@@ -46,14 +46,15 @@ class NormalizedConformalCalibrator:
         scale = np.maximum(q_high - q_low, 0.05)
 
         staleness = df["days_since_last_trade"].to_numpy(dtype=float)
-        staleness_floor_pct = 0.04 + 0.0018 * staleness
+        staleness_floor_pct = 0.04 + 0.0045 * staleness
 
         margin = self.q_hat * scale
         raw_low = q_low - margin
         raw_high = q_high + margin
 
         center = 0.5 * (raw_low + raw_high)
-        half_width = np.maximum(0.5 * (raw_high - raw_low), 0.5 * staleness_floor_pct)
+        base_half_width = 0.5 * (raw_high - raw_low) + 0.0020 * staleness
+        half_width = np.maximum(base_half_width, 0.5 * staleness_floor_pct)
 
         spread_low = np.maximum(self.min_spread_pct, center - half_width)
         spread_high = np.maximum(spread_low + staleness_floor_pct, center + half_width)
